@@ -493,8 +493,9 @@ function saveMainRecord(contextKey, record) {
   const operation = mainCacheWriteQueue.catch(() => {}).then(async () => {
     await updateDB(APP_CACHE_KEY, (cache) => {
       const contexts = cache?.contexts ? { ...cache.contexts } : {};
-      if (isLegacyMainCache(cache) && legacyMainContextKey) {
-        contexts[legacyMainContextKey] = cache;
+      if (isLegacyMainCache(cache)) {
+        const legacyContext = legacyRecordContextKey(cache) || legacyMainContextKey;
+        if (legacyContext) contexts[legacyContext] = cache;
       }
       contexts[contextKey] = record;
       // Keep the latest saved record at the top level for compatibility with
@@ -553,8 +554,9 @@ function saveItemDbRecord(contextKey, record) {
   const operation = itemDbCacheWriteQueue.catch(() => {}).then(async () => {
     await updateDB(ITEM_DB_CACHE_KEY, (cache) => {
       const contexts = cache?.contexts ? { ...cache.contexts } : {};
-      if (isLegacyItemDbCache(cache) && legacyItemDbContextKey) {
-        contexts[legacyItemDbContextKey] = cache;
+      if (isLegacyItemDbCache(cache)) {
+        const legacyContext = legacyRecordContextKey(cache) || legacyItemDbContextKey;
+        if (legacyContext) contexts[legacyContext] = cache;
       }
       contexts[contextKey] = record;
       return { ...record, contexts };
