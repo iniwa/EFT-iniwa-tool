@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 const mobilePane = ref('select')
 import { useRoute, useRouter } from 'vue-router'
 import { KORD_BREACH_SEASON, SEASON_MODIFIER_SEASONS, getSeasonModifierManifest } from '../data/seasonModifiers.js'
+import { UNTAR_CONTROL_SEASON } from '../data/untarControlModifiers.js'
 import { decodeSeasonModifierShare, encodeSeasonModifierShare, evaluateAchievementHints, evaluateSeasonModifierBuild } from '../logic/seasonModifierLogic.js'
 import { useSeasonModifierBuilds } from '../composables/useSeasonModifierBuilds.js'
 
@@ -19,7 +20,12 @@ const sharePreview = ref(null)
 const imagePreview = ref(false)
 const statusMessage = ref('')
 const pendingDelete = ref(null)
-const season = computed(() => getSeasonModifierManifest(sharePreview.value?.seasonId ?? route.query.season) ?? KORD_BREACH_SEASON)
+const season = computed(() => {
+  const previewSeason = sharePreview.value ? getSeasonModifierManifest(sharePreview.value.seasonId) : null
+  if (previewSeason) return previewSeason
+  if (route.query.season === undefined) return UNTAR_CONTROL_SEASON
+  return getSeasonModifierManifest(route.query.season) ?? KORD_BREACH_SEASON
+})
 const build = computed(() => builds.get(season.value.seasonId))
 const presets = computed(() => build.value.presets.value)
 const activeIds = computed(() => sharePreview.value?.modifierIds ?? build.value.draft.value)

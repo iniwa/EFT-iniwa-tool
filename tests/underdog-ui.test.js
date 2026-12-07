@@ -24,7 +24,8 @@ test('actual builder explicitly toggles Underdog, restores totals and preserves 
     remove(el) { if (el.parent) el.parent.children.splice(el.parent.children.indexOf(el), 1); el.parent = null },
   })
   const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'season-builds', component: {} }] })
-  await router.push('/')
+  // Underdog is a Season 1 modifier; pin the explicit season because the unqualified view now defaults to Season 2.
+  await router.push({ path: '/', query: { season: 'kord-breach-2026' } })
   const root = node('root')
   let app = renderer.createApp(Builder).use(router)
   const all = el => el.children.flatMap(child => [child, ...all(child)])
@@ -42,6 +43,8 @@ test('actual builder explicitly toggles Underdog, restores totals and preserves 
   assert.deepEqual(totals(), [4, 0, 4, 1])
   assert.deepEqual(store.draft.value, ['underdog'])
   app.unmount()
+  // Vue Router resets to the start location when the last app unmounts, so restore the pinned season before remounting.
+  await router.push({ path: '/', query: { season: 'kord-breach-2026' } })
   app = renderer.createApp(Builder).use(router); app.mount(root); await nextTick()
   assert.equal(checkbox().props.checked, true)
   assert.deepEqual(totals(), [4, 0, 4, 1])
