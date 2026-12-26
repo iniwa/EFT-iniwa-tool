@@ -87,6 +87,29 @@ function sanitizeCounts(value) {
   return result;
 }
 
+// Backup field -> mode storage suffix and default for an unused mode.
+const fields = {
+  completedTasks: ['tasks', []], taskStatuses: ['task_statuses', {}],
+  traderProgress: ['trader_progress', {}], traderRequirementsEnabled: ['trader_requirements_enabled', false],
+  userHideout: ['hideout', {}], collectedItems: ['collected', []],
+  ownedKeys: ['keys', []], keyUserData: ['key_user_data', {}],
+  prioritizedTasks: ['prioritized', []], wishlist: ['wishlist', []],
+  storyProgress: ['story_progress', {}], playerLevel: ['level', 0],
+  boreasReferenceRecords: ['boreas_reference_v1', []], overlayItemCounts: ['overlay_item_counts', {}],
+};
+
+function countLost(before, after) {
+  if (Array.isArray(before)) {
+    const retained = new Set(after);
+    return before.filter(id => !retained.has(id)).length;
+  }
+  if (plainObject(before)) {
+    return Object.entries(before).reduce((sum, [key, value]) =>
+      sum + countLost(value, after?.[key]), 0);
+  }
+  return Number(before !== after);
+}
+
 export function validateBackup(payload, { tasks = [], stations = [], currentMode = 'pve' } = {}) {
   if (!plainObject(payload) || Object.keys(payload).some(forbiddenKey)) throw new Error('バックアップの形式が不正です。');
   if (Object.prototype.hasOwnProperty.call(payload, 'schemaVersion')) {
@@ -98,6 +121,7 @@ export function validateBackup(payload, { tasks = [], stations = [], currentMode
     ? normalizeMode(payload.gameMode)
     : normalizeMode(currentMode);
   const has = (key) => Object.prototype.hasOwnProperty.call(payload, key);
+  if (!has('focusedTaskIds') && !Object.keys(fields).some(has)) throw new Error('バックアップに進捗項目がありません。');
   const migrateTasks = (values, label) => {
     const list = cloneArray(values, label);
     return resolveTaskReferences(list, tasks);
@@ -130,6 +154,9 @@ export function validateBackup(payload, { tasks = [], stations = [], currentMode
   if (has('boreasReferenceRecords')) result.boreasReferenceRecords = validateBoreasRecords(payload.boreasReferenceRecords);
   if (!Number.isInteger(result.playerLevel) || result.playerLevel < 0 || result.playerLevel > 100) throw new Error('プレイヤーレベルが不正です。');
   if (typeof result.traderRequirementsEnabled !== 'boolean') throw new Error('トレーダー設定が不正です。');
+  for (const key of Object.keys(fields)) {
+    if (!has(key) && !(key === 'prioritizedTasks' && has('focusedTaskIds'))) delete result[key];
+  }
   return result;
 }
 
@@ -139,12 +166,45 @@ export function useImportExport() {
   const { playerLevel, gameMode } = useAppState();
   const { taskData, hideoutData } = useApiData();
   const overlay = useOverlay();
+  const refs = { ...progress, playerLevel, boreasReferenceRecords: boreas.recordedObjectiveIds, overlayItemCounts: overlay.overlayItemCounts };
+
+  function snapshot(mode) {
+    const data = { schemaVersion: BACKUP_SCHEMA_VERSION, gameMode: mode };
+    for (const [key, [suffix, initial]] of Object.entries(fields)) {
+      if (mode === gameMode.value) data[key] = refs[key].value;
+      else {
+        // Fail closed on read errors instead of backing up empty defaults.
+        const raw = localStorage.getItem(`eft_${mode}_${suffix}`);
+        data[key] = raw === null ? initial : JSON.parse(raw);
+      }
+    }
+    if (mode !== gameMode.value && !JSON.parse(localStorage.getItem(`eft_${mode}_priority_overlay_migrated`))) {
+      const focused = JSON.parse(localStorage.getItem(`eft_${mode}_focused_tasks`) ?? '[]');
+      data.prioritizedTasks = mergePriorityTasks(data.prioritizedTasks, focused);
+    }
+    data.focusedTaskIds = data.prioritizedTasks;
+    return data;
+  }
+
   function exportData() {
-    const data = { boreasReferenceRecords: [...boreas.recordedObjectiveIds.value], schemaVersion: BACKUP_SCHEMA_VERSION, gameMode: gameMode.value, userHideout: progress.userHideout.value, completedTasks: progress.completedTasks.value, collectedItems: progress.collectedItems.value, ownedKeys: progress.ownedKeys.value, keyUserData: progress.keyUserData.value, playerLevel: playerLevel.value, prioritizedTasks: progress.prioritizedTasks.value, wishlist: progress.wishlist.value, taskStatuses: progress.taskStatuses.value, traderProgress: progress.traderProgress.value, traderRequirementsEnabled: progress.traderRequirementsEnabled.value, storyProgress: progress.storyProgress.value, focusedTaskIds: progress.prioritizedTasks.value, overlayItemCounts: overlay.overlayItemCounts.value };
+    const data = snapshot(gameMode.value);
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a'); a.href = url; a.download = 'iniwas_intel_center_backup.json'; a.click(); URL.revokeObjectURL(url);
   }
   async function applyBackup(data) {
+    const before = snapshot(data.gameMode);
+    const keys = Object.keys(fields).filter(key => Object.hasOwn(data, key));
+    const lost = keys.reduce((sum, key) => sum + countLost(before[key], data[key]), 0);
+    const message = [
+      `取込先モード：${data.gameMode}`,
+      `削除・上書きで失われる現在の値：${lost}件`,
+      '取込先の進捗をブラウザに退避します（モード別に直前の1回分）。',
+      'ファイルに含まれる項目を置き換えますか？',
+    ].join('\n');
+    if (!confirm(message)) return false;
+
+    // saveLS swallows quota failures. Abort before switching modes if the backup fails.
+    localStorage.setItem(`eft_${data.gameMode}_pre_import`, JSON.stringify(before));
     // Switch first so existing mode-swap persistence cannot write this backup into the wrong mode.
     if (gameMode.value !== data.gameMode) {
       gameMode.value = data.gameMode;
@@ -152,19 +212,32 @@ export function useImportExport() {
       // transaction writes imported values into the destination refs.
       await nextTick();
     }
-    if (Object.prototype.hasOwnProperty.call(data, 'boreasReferenceRecords')) boreas.replaceRecords(data.boreasReferenceRecords);
-    progress.userHideout.value = data.userHideout; progress.completedTasks.value = data.completedTasks;
-    progress.collectedItems.value = data.collectedItems; progress.ownedKeys.value = data.ownedKeys; progress.keyUserData.value = data.keyUserData;
-    playerLevel.value = data.playerLevel; progress.prioritizedTasks.value = data.prioritizedTasks; progress.wishlist.value = data.wishlist;
-    progress.taskStatuses.value = data.taskStatuses; progress.traderProgress.value = data.traderProgress; progress.traderRequirementsEnabled.value = data.traderRequirementsEnabled;
-    progress.storyProgress.value = data.storyProgress; overlay.overlayItemCounts.value = data.overlayItemCounts;
+    for (const key of keys) {
+      if (key === 'boreasReferenceRecords') boreas.replaceRecords(data[key]);
+      else refs[key].value = data[key];
+    }
+    return true;
   }
   function importData(file) {
     return new Promise((resolve, reject) => {
       if (!file) return reject(new Error('No file provided'));
       if (Number.isFinite(file.size) && file.size > MAX_BACKUP_BYTES) { const error = new Error('バックアップのサイズが上限を超えています。'); alert(error.message); return reject(error); }
       const reader = new FileReader();
-      reader.onload = async (event) => { try { const text = String(event.target?.result || ''); if (text.length > MAX_BACKUP_BYTES) throw new Error('バックアップのサイズが上限を超えています。'); const data = validateBackup(JSON.parse(text), { tasks: taskData.value, stations: hideoutData.value, currentMode: gameMode.value }); await applyBackup(data); alert(data.warnings.length ? `インポート完了\n${data.warnings.join('\n')}` : 'インポート完了'); resolve(data); } catch (error) { alert(`読み込み失敗: ${error.message || '不明なエラー'}`); reject(error); } };
+      reader.onload = async (event) => {
+        try {
+          const text = String(event.target?.result || '');
+          if (text.length > MAX_BACKUP_BYTES) throw new Error('バックアップのサイズが上限を超えています。');
+          const data = validateBackup(JSON.parse(text), {
+            tasks: taskData.value, stations: hideoutData.value, currentMode: gameMode.value,
+          });
+          if (!await applyBackup(data)) return resolve(null);
+          alert(data.warnings.length ? `インポート完了\n${data.warnings.join('\n')}` : 'インポート完了');
+          resolve(data);
+        } catch (error) {
+          alert(`読み込み失敗: ${error.message || '不明なエラー'}`);
+          reject(error);
+        }
+      };
       reader.onerror = () => { alert('読み込み失敗'); reject(reader.error || new Error('読み込み失敗')); }; reader.readAsText(file);
     });
   }
