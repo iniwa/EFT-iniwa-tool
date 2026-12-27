@@ -177,7 +177,8 @@ export const MAIN_CHAPTERS = [
           {
             "id": "t_terminal_intercom",
             "type": "check",
-            "text": "インターコムで港の守備隊に連絡する"
+            "text": "インターコムで港の守備隊に連絡する",
+            "hint": "全モード共通で、この連絡とJaeger LL2が新マップ End of the Line の解放タスク「The Guiding Hand」の開始条件です。以降の手順はゲーム内で確認してください。"
           },
           {
             "id": "t_terminal_info",

@@ -150,7 +150,7 @@ watch(season, () => {
         <option v-for="option in seasons" :key="option.seasonId" :value="option.seasonId">{{ option.displayName }}</option>
       </select>
     </div>
-    <div class="alert alert-warning small">{{ season.sourceNote }} <a :href="season.officialRulesSource" target="_blank" rel="noopener">{{ season.status === 'pre-release' ? '公式発表' : '公式ルール' }}</a></div>
+    <div class="alert alert-warning small">{{ season.sourceNote }} <a :href="season.officialRulesSource" target="_blank" rel="noopener">公式ルール</a></div>
     <div v-if="sharePreview" class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2" role="status"><span>共有ビルドをプレビュー中（下書きは変更されていません）。</span><span><button class="btn btn-sm btn-info me-2" @click="applyPreview">下書きに反映</button><button class="btn btn-sm btn-outline-light" @click="discardPreview">破棄</button></span></div>
     <div v-if="statusMessage" class="alert alert-secondary py-2 small" aria-live="polite" role="status">{{ statusMessage }}</div>
 

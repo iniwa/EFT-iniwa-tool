@@ -1,8 +1,11 @@
-// Reviewed key identities as of 2026-11-24, shared by regular PvP, PvE and Seasonal PvP.
+// Reviewed key identities as of 2026-12-27, shared by regular PvP, PvE and Seasonal PvP.
 // Keep the actual item ID as the key. Display names and even Wiki links can be ambiguous.
 // Room summaries are provisional across modes. Measured openings are scoped to their sample mode.
 
 export const KEY_REVIEW = {
+  '6b0cdd6b1fff799df507d9ed': { name: 'medical-block-archive-key', status: 'unknown', note: '医療区画の資料室の鍵。室内の戦利品と収益は未確認', url: 'https://json.tarkov.dev/regular/items_en' },
+  '6b0cdddbc894c2293f00fe40': { name: 'povodyrs-key', status: 'unknown', note: 'Povodyrの鍵。入手条件と戦利品は未確認', url: 'https://json.tarkov.dev/regular/items_en' },
+  '6b1bdbf9af61112ed80abe09': { name: 'un-door-blocker-key', status: 'use', note: 'Seasonalのドア封鎖を解除する鍵。封鎖中は開扉・破壊不可。解除後は全員が通常通り利用可能。封鎖の有無だけではUNTAR管理区域か判別できないため、進入前に標識を確認', url: 'https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402' },
   '63a3a93f8a56922e82001f5d': { name: 'abandoned-factory-marked-key', map: 'Streets of Tarkov', status: 'detailed' },
   '67bdf04d66ca1d79a2024637': { name: 'activated-kruglovs-rfid-keycard', map: 'Terminal', status: 'use', note: 'ストーリーの起動済みRFID。Terminal関連の進行用', roles: ['story'], url: 'https://tarkov.dev/item/activated-kruglovs-rfid-keycard' },
   '6a33c17933cff6b88c08902e': { name: 'admins-key', map: 'The Lab', tier: 'B', items: ['電子部品'], note: '管理者室。脱出を有効にするスイッチあり', roles: ['extract'], url: 'https://kappapath.com/keys/admin-s-key' },

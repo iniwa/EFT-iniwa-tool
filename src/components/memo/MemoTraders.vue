@@ -1,4 +1,5 @@
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> 全モードでPeacekeeperはユーロ建て。買取価格・売却対象・交換内容が変更され、ドル建て商品も追加。Seasonal PvPのフリマはPeacekeeperのグローバルタスク達成後にユーロで取引します。車両脱出も同モードではユーロ払いで、Fenceの親密度は上がりません。</p>
     <div class="p-2 small text-secondary border-bottom border-secondary ms-2 me-2 mt-2">
         <strong>Level:</strong> プレイヤーレベル / <strong>Rep:</strong> 親密度。Patch 1.1で取引額条件は廃止 (通常PvP・シーズン・PvE)。
     </div>
@@ -63,5 +64,5 @@
             <tr><td class="text-start ps-4 fw-bold">Fence</td><td class="text-center">Lv 1 / スカブカルマ 6.00</td><td class="text-center">—</td><td class="text-center">—</td></tr>
         </tbody>
     </table>
-    <p class="p-2 small text-muted mb-0">FenceはLL2が上限です。2026-11-24にtarkov.devの<a href="https://json.tarkov.dev/pve/traders" target="_blank" rel="noopener noreferrer">PvE</a>・<a href="https://json.tarkov.dev/pvp-season/traders" target="_blank" rel="noopener noreferrer">Seasonal PvP</a>データと照合。Fenceは<a href="https://json.tarkov.dev/regular/traders" target="_blank" rel="noopener noreferrer">通常PvP</a>でも確認。ゲーム内表示を優先。<a href="https://steamcommunity.com/games/3932890/announcements/detail/686386819418294181" target="_blank" rel="noopener noreferrer">BSG公式 Patch 1.1</a>。</p>
+    <p class="p-2 small text-muted mb-0">FenceはLL2が上限です。2026-12-27にtarkov.devの<a href="https://json.tarkov.dev/pve/traders" target="_blank" rel="noopener noreferrer">PvE</a>・<a href="https://json.tarkov.dev/pvp-season/traders" target="_blank" rel="noopener noreferrer">Seasonal PvP</a>データと照合。掲載全員を<a href="https://json.tarkov.dev/regular/traders" target="_blank" rel="noopener noreferrer">通常PvP</a>でも確認。ゲーム内表示を優先。<a href="https://steamcommunity.com/games/3932890/announcements/detail/686386819418294181" target="_blank" rel="noopener noreferrer">BSG公式 Patch 1.1</a>。</p>
 </template>

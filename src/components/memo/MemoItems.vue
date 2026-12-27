@@ -3,6 +3,7 @@ const emit = defineEmits(['open-task-from-name'])
 </script>
 
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> 医療品の購入条件は通常PvP・PvE向け。Seasonal PvPの購入先はPeacekeeper（LL1でPropital・Surv12、LL3でSalewa・アルミ副木）。PvEでは1.3.5でPMCボット装備にFiRが付く不具合を修正。</p>
     <div class="memo-static-header">
         📦 交換用アイテム (Barter & Collection)
     </div>
@@ -12,9 +13,9 @@ const emit = defineEmits(['open-task-from-name'])
                 <div class="p-3">
                     <div class="text-blue fw-bold mb-2">Document Case (セラピスト LL2)</div>
                     <ul class="mb-0 text-secondary small">
-                        <li>Cat Figurine x 1</li>
-                        <li>Bronze Lion x 1</li>
-                        <li>Horse Figurine x 4</li>
+                        <li>Hydrogen peroxide x 5</li>
+                        <li>Golden Star balm x 2</li>
+                        <li>SJ12 x 4</li>
                     </ul>
                 </div>
             </div>
@@ -22,10 +23,9 @@ const emit = defineEmits(['open-task-from-name'])
                 <div class="p-3">
                     <div class="text-blue fw-bold mb-2">冷蔵庫/Holodilnick (イェーガー Lv.2)</div>
                     <ul class="mb-0 text-secondary small">
-                        <li>Can of Hot Rod x 10</li>
-                        <li>TarCola x 5</li>
-                        <li>Can of herring x 5</li>
-                        <li>Squash spread x 5</li>
+                        <li>Geiger-Muller counter x 10</li>
+                        <li>Alyonka chocolate bar x 9</li>
+                        <li>White salt x 5</li>
                     </ul>
                 </div>
             </div>
@@ -35,7 +35,7 @@ const emit = defineEmits(['open-task-from-name'])
                     <div class="small text-muted mb-2">※特殊脱出 (Cliff Descent) 用の近接武器</div>
                     <ul class="mb-0 text-secondary small">
                         <li>Propane tank (5L) x 15</li>
-                        <li>Fuel Conditioner (FCond) x 10</li>
+                        <li>Hand drill x 10</li>
                         <li>Dry Fuel (DFuel) x 15</li>
                     </ul>
                 </div>
@@ -49,16 +49,16 @@ const emit = defineEmits(['open-task-from-name'])
                             <ul class="mb-0 text-secondary small">
                                 <li>LEDX x 15</li>
                                 <li>Defibrillator x 15</li>
-                                <li>Ibuprofen x 15</li>
+                                <li>OLOLO multivitamins x 12</li>
                                 <li>Toothpaste x 15</li>
                             </ul>
                         </div>
                         <div class="col-12">
-                            <span class="text-muted small d-block mb-1">【パターンB: お酒】</span>
+                            <span class="text-muted small d-block mb-1">【パターンB: 除細動器・水・フィギュア】</span>
                             <ul class="mb-0 text-secondary small">
-                                <li>Moonshine x 50</li>
-                                <li>Vodka x 50</li>
-                                <li>Whiskey x 30</li>
+                                <li>Defibrillator x 45</li>
+                                <li>Purified water x 25</li>
+                                <li>Therapist figurine x 15</li>
                                 <li>別ルート: Ref LL4 — Lega medal ×3 + GP coin ×500</li>
                                 <li>Peacekeeper LL4 + Special Equipment — Blue folders ×20 + Secure magnetic tape ×30 + Secure flash drive ×30</li>
                             </ul>
@@ -72,9 +72,9 @@ const emit = defineEmits(['open-task-from-name'])
                     <div class="small text-muted mb-2">※鍵・キーカード・ドッグタグ・一部貴重品が入る (5x5マス)。書類は不可。</div>
                     <ul class="mb-0 text-secondary small">
                         <li>Paracord x 12</li>
-                        <li>Duct tape (銀) x 15</li>
-                        <li>Insulating tape (青) x 15</li>
-                        <li>Pack of nails x 15</li>
+                        <li>Rye croutons x 12</li>
+                        <li>Classic matches x 15</li>
+                        <li>Alyonka chocolate bar x 10</li>
                         <li>別ルート: Peacekeeper LL1 + Wiring the Vessel — IBX processor ×2 + Ultralink ×1</li>
                     </ul>
                 </div>
@@ -101,7 +101,7 @@ const emit = defineEmits(['open-task-from-name'])
                 </td>
                 <td class="fw-bold ps-4 text-green">Propital (交換)</td>
                 <td>
-                    <button class="task-link" @click="emit('open-task-from-name', 'Health Care Privacy - Part 2')">Health Care Privacy - Part 2</button><br><small>LL2: Apple juice ×3。購入はLL4。</small>
+                    <button class="task-link" @click="emit('open-task-from-name', 'Health Care Privacy - Part 2')">Health Care Privacy - Part 2</button><br><small>LL2: Gas mask air filter ×1。別交換はLL3でOLOLO multivitamins ×2。通常PvP・PvEの購入はLL4。</small>
                 </td>
                 <td>Therapist</td>
             </tr>
@@ -122,7 +122,7 @@ const emit = defineEmits(['open-task-from-name'])
             <tr>
                 <td class="fw-bold ps-4">Surv12 手術キット</td>
                 <td>
-                    <button class="task-link" @click="emit('open-task-from-name', 'The Survivalist Path - Unprotected but Dangerous')">The Survivalist Path - Unprotected but Dangerous</button><br><small>LL2: Antique vase ×2 の交換。LL3購入: <button class="task-link" @click="emit('open-task-from-name', 'The Survivalist Path - Tough Guy')">The Survivalist Path - Tough Guy</button>。</small>
+                    <button class="task-link" @click="emit('open-task-from-name', 'The Survivalist Path - Unprotected but Dangerous')">The Survivalist Path - Unprotected but Dangerous</button><br><small>LL2: YMXC water ×2 の交換。通常PvP・PvEのLL3購入: <button class="task-link" @click="emit('open-task-from-name', 'The Survivalist Path - Tough Guy')">The Survivalist Path - Tough Guy</button>。</small>
                 </td>
                 <td>Jaeger</td>
             </tr>
@@ -180,5 +180,5 @@ const emit = defineEmits(['open-task-from-name'])
             </tr>
         </tbody>
     </table>
-    <p class="p-2 small text-muted mb-0">2026-11-24: <a href="https://json.tarkov.dev/endpoints" target="_blank" rel="noopener noreferrer">tarkov.dev</a> の各モードのアイテム・交換・クラフト・タスクを照合。掲載の交換は3モード共通の一部で、Seasonal PvPには追加ルートもあります。タスクの実際の受注可否や旧ルートの利用可否はゲーム内で要確認。優先度は実用目安です。</p>
+    <p class="p-2 small text-muted mb-0">2026-12-27: <a href="https://json.tarkov.dev/endpoints" target="_blank" rel="noopener noreferrer">tarkov.dev</a> の各モードのアイテム・交換・クラフト・タスクを照合。掲載の交換は3モード共通の一例です。タスクの実際の受注可否や旧ルートの利用可否はゲーム内で要確認。優先度は実用目安です。</p>
 </template>

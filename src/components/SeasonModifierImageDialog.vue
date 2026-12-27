@@ -18,7 +18,7 @@ const imageDescription = computed(() => {
   const notes = [
     isPointValid ? '' : 'ポイント不足。',
     unknownIds.length ? `効果を確認できない項目 ${unknownIds.length}件。` : '',
-    props.season.status === 'pre-release' ? PROVISIONAL_IMAGE_NOTE : '',
+    props.season.provisionalPersonal ? PROVISIONAL_IMAGE_NOTE : '',
   ].join('')
   return `${props.season.displayName}。選択中 ${selectedCount}件。獲得 ${formatModifierPoints(earned)}、消費 ${formatModifierPoints(-spent)}、残高 ${formatModifierPoints(balance)}。${notes}`
 })

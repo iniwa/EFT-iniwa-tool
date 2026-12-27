@@ -34,7 +34,10 @@ import { RouterLink } from 'vue-router'
                     </p>
                     <ul>
                         <li><strong>ゲームモード:</strong> PvE、通常PvP、Seasonal PvP から選びます。データと進捗はモードごとに独立しています。</li>
-                        <li><strong>Seasonal PvP:</strong> ゲーム内のSeasonal Character用です。通常PvPとは別に保存されます。Patch 1.1 Season 1 では Kappa Path を取得できず、Collector 完了は Dawn of a New Era 実績として扱われるため、通常モードと同じ条件とは限りません。</li>
+                        <li><strong>Seasonal PvP:</strong> ゲーム内のSeasonal Character用です。通常PvPとは別に保存されます。シーズン2「UNTAR Control」の専用タスク・全体効果はこのモード限定です。Boreasはポスターから開始できません。屋外ではUNTARの物資投下があり、フレアで呼び出せません。</li>
+                        <li><strong>Arena連携:</strong> Seasonal PvPに引き継ぐPMC経験値とトレーダー評判は開幕後の獲得分のみ。通貨・GPコイン・Legaメダル・物資箱はArenaのJack of All Trades完了後に通常PvPより低い上限で転送できます。逆方向の進捗・アイテム転送はできません。戦術服は双方向で同期します。</li>
+                        <li><strong>ゲーム内のバトルパス:</strong> 通常PvP・PvE・Seasonal PvPで進捗と報酬を共有。いずれか1モードで必要数のTerraGroup文書を揃えます。レイドでの取得上限はモード別で、当日の取得実績は共通です。KORD BREACHも進捗を保持したままアーカイブから再開でき、選択中のパスに応じて出現文書が変わります。</li>
+                        <li><strong>PvE:</strong> Prestigeによる進捗リセットはPvEのみ。初回条件は通常PvPより緩和されています。</li>
                         <li><strong>API言語:</strong> JP を選ぶと tarkov.dev の日本語データを取得します。一部の固有名詞は英語のまま表示されることがあります。</li>
                         <li><strong>プレイヤーレベル:</strong> 0 にするとプレイヤーレベル条件を無視します。前提タスクなどでロック中のタスクは「ロック中も表示」で確認できます。</li>
                     </ul>
@@ -143,7 +146,7 @@ import { RouterLink } from 'vue-router'
                         Positiveはポイントを消費し、Negativeはポイントを獲得します。プリセットは進捗とは別に保存され、共有リンクで構成だけを渡せます。
                     </p>
                     <p class="text-warning small">
-                        シーズン1はコミュニティ観測値、シーズン2は公式の事前発表に基づく暫定値です。ゲーム内表示を優先してください。
+                        初期表示はシーズン2です。シーズン1は当時の観測値です。シーズン2の全体6種は1.4.0.0準拠です。個人効果とポイントは事前発表を基にした試算のため、キャラクター作成時にゲーム内で確認してください。
                     </p>
                 </section>
 

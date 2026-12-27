@@ -45,6 +45,11 @@ export function getInteractionWarnings(ids, season) {
   add('stamina', 'スタミナ', ['marathon-runner', 'youth', 'hercules', 'exhaustion', 'sprinter'], 'スタミナカテゴリの効果が重なっています。')
   add('skills', 'Skill', ['prodigy', 'average', 'incompetent', 'hercules', 'the-tarkov-shooter', 'personality-vacuum'], 'Skillカテゴリの効果が重なっています。')
   add('container', 'Container', ['kappa-protocol', 'broken-secure-container'], 'Kappa / Secure Containerカテゴリの効果が重なっています。')
+  if (season?.seasonId === UNTAR_CONTROL_SEASON_ID) {
+    add('solo', 'ソロ', ['introvert', 'extrovert'], 'ソロ時のスキル成長に両方の効果がかかります。最終倍率はゲーム内で確認してください。')
+    add('allergy', '飲食', ['allergic', "sailor's-nostalgia"], '魚の缶詰で回復してもアレルギーのペナルティは無効になりません。')
+    add('starting-container', '初期装備', ['enhanced-secure-container', 'kappa-protocol'], '初期コンテナの指定が重複します。ゲーム内で選択可否を確認してください。')
+  }
   return warnings
 }
 

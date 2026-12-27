@@ -3,6 +3,7 @@
 </script>
 
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> Allergicの回復ペナルティがSailor’s Nostalgiaで消える不具合と、この2種・Juice Timeが消耗品1ポイントの使用で発動する不具合を修正。表は個人効果を含みません。</p>
     <div class="memo-static-header">
         身体強化・重量・戦闘 (Physical &amp; Combat)
     </div>
@@ -77,12 +78,12 @@
         <tbody>
             <tr>
                 <td class="stim-col-name text-start ps-3 fw-bold text-green">eTG-c (緑)</td>
-                <td>HP +6.5/s (60s、最大390の継続回復)、脳震とう治療、Energy +0.5/s (60s)</td>
+                <td>HP +6.5/s (60s、最大390の継続回復)、脳震とう治療、Metabolism / Immunity +20 (90s)、Energy +0.5/s (60s)</td>
                 <td>65s後からEnergy -3/s (20s)、Health / Enduranceスキル -5 (60s)。即時全快ではありません。</td>
             </tr>
             <tr>
                 <td class="stim-col-name text-start ps-3 fw-bold text-warning">Propital (黄)</td>
-                <td>HP +1/s (300s)、鎮痛・脳震とう治療 (240s)</td>
+                <td>HP +1/s、Metabolism / Health / Vitality +20 (300s)、鎮痛・脳震とう治療 (240s)</td>
                 <td>270s後から震え・トンネル視野 (30s)。戦闘前の使用は目安。</td>
             </tr>
             <tr>
@@ -92,7 +93,7 @@
             </tr>
             <tr>
                 <td class="stim-col-name text-start ps-3 fw-bold" style="color: #d8b4fe;">Zagustin (紫)</td>
-                <td>軽・重出血の止血と予防 (180s)</td>
+                <td>軽・重出血の止血と予防、Vitality +20 / Metabolism -5 (180s)</td>
                 <td>遅延してHydration -1.4/s (計-56)、170s後から震え。使用2s。</td>
             </tr>
             <tr>
@@ -142,7 +143,7 @@
             </tr>
         </tbody>
     </table>
-    <p class="p-2 small text-muted mb-0">2026-11-24: <a href="https://json.tarkov.dev/endpoints" target="_blank" rel="noopener noreferrer">tarkov.dev</a> の3モードの刺激剤データを照合。旧効果がデータにないだけでは廃止を断定できません。合計量は秒数からの計算値です。</p>
+    <p class="p-2 small text-muted mb-0">2026-12-27: <a href="https://json.tarkov.dev/endpoints" target="_blank" rel="noopener noreferrer">tarkov.dev</a> の3モードの刺激剤データを照合。旧効果がデータにないだけでは廃止を断定できません。合計量は秒数からの計算値です。</p>
 </template>
 
 <style scoped>

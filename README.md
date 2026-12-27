@@ -43,7 +43,8 @@ Escape from Tarkov 用のブラウザベース進捗管理ツール。
 | ビルド | Vite 8 |
 | UI | Bootstrap 5 + カスタム CSS（ダークテーマ） |
 | 図 | Mermaid 11 |
-| バージョン | 3.5.0 |
+| アプリ版 | 3.6.0 |
+| 照合したゲーム版 | [EFT 1.4.0.0](https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402) |
 | 状態管理 | composable シングルトン (`ref` / `computed`) |
 | データソース | [tarkov.dev JSON API](https://json.tarkov.dev/)（レガシー GraphQL API はフォールバック） |
 | 永続化 | localStorage（ユーザーデータ） / IndexedDB（API キャッシュ） |
@@ -51,7 +52,7 @@ Escape from Tarkov 用のブラウザベース進捗管理ツール。
 | ホスティング | [Cloudflare Pages](https://pages.cloudflare.com/) |
 
 データはすべて利用者のブラウザ内（`localStorage` / IndexedDB）に保存されます。サーバ側にユーザーデータは保存しません。
-Personal Modifierのプリセットは進捗とは別の `eft_season_modifier_builds_v1` に保存されます。シーズン1の一覧はコミュニティ観測値、シーズン2は公式の事前発表に基づく未確定情報です。効果やポイントはシーズン開始前に変更される可能性があります。ゲーム内表示を優先してください。
+Personal Modifierのプリセットは進捗とは別の `eft_season_modifier_builds_v1` に保存されます。シーズン1の一覧はコミュニティ観測値、シーズン2が初期表示です。シーズン2の全体6種は1.4.0.0準拠です。個人効果とポイントは事前発表を基にした試算のため、キャラクター作成時にゲーム内で確認してください。
 
 ---
 

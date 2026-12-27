@@ -1,12 +1,12 @@
 export const UNTAR_CONTROL_SEASON_ID = 'untar-control-2026'
 
 const globals = [
-  ['untar-control', 'UNTAR Control', '各ロケーションの一部をUN部隊が掌握。全Scavと、規則違反をしたPMCに敵対する。'],
-  ['tough-times', 'Tough Times', '利用できる脱出地点が制限される。シーズン序盤はプレイヤーScavの再出撃待ちが大幅に延びる。'],
-  ['peace-market', 'Peace Market', '新しい全体タスクの達成で、全プレイヤーにフリーマーケットが開放される。出品制限は最小限。'],
-  ['no-insurance', 'No Insurance', '保険サービスを利用できない。'],
-  ['supply-shortage', 'Supply Shortage', '食料・医薬品・大型バックパック・爆発物の供給が減る。'],
-  ['smart-pmcs', 'Smart PMCs', 'スキル成長速度+25%。'],
+  ['untar-control', 'UNTAR Control', 'UNTARは全Scavに敵対。PMCも兵士への攻撃、警告無視、封鎖区域への侵入、物資箱の開封でレイド終了まで敵対する。無線機なしではキルも即敵対。装備時は調査中も敵対し、Scavか先に攻撃してきた相手なら解除される。'],
+  ['tough-times', 'Tough Times', '脱出地点によってはUNTARとの敵対状況、経過時間、ソロ、スキル、装備の条件がある。車両はユーロ払いでFence評判は上がらない。シーズン序盤はプレイヤーScavの再出撃待ちが大幅に延びる。'],
+  ['peace-market', 'Peace Market', 'Peacekeeperの全体タスク達成後にフリーマーケットの対人取引を解禁。取引はユーロ限定で出品制限も緩和。'],
+  ['no-insurance', 'No Insurance', 'トレーダー保険は原則不可。個人効果「Peacekeeper’s Insurance」が唯一の例外。'],
+  ['supply-shortage', 'Supply Shortage', '食料・医薬品・大型バックパック・爆発物の供給が減り、高価な品は大半のトレーダーで購入不可。一部はPeacekeeperが販売。'],
+  ['smart-pmcs', 'Smart PMCs', 'スキル経験値+25%。成長速度を変える個人効果と重複する。'],
 ]
 
 const positive = [
@@ -20,7 +20,7 @@ const positive = [
   ['hercules', 'Hercules', -6, 'StrengthとEnduranceの開始レベル20。'],
   ['prodigy', 'Prodigy', -4, 'スキル成長速度+20%。'],
   ['sturdy-bones', 'Sturdy Bones', -2, '骨折確率-50%、落下ダメージ-30%。'],
-  ['lucky', 'Lucky', -1, '公式説明は「幸運は勇者に味方する」。'],
+  ['lucky', 'Lucky', -1, '幸運に関する効果。具体的な発動条件は未確認。'],
   ['introvert', 'Introvert', -1, 'ソロプレイ時のスキル成長速度+30%。'],
   ['fast-crafting', 'Fast Crafting', -2, 'Craftingの開始レベル40、成長速度+100%。'],
   ['friends-extract', "Friend's Extract", -2, 'Scav用脱出地点があるマップでは、PMCレイドでそのうち1か所を追加で利用できる。'],
@@ -50,7 +50,7 @@ const negative = [
   ['deadline', 'Deadline', 4, '30日以内にいずれかのエンディングに到達できなければ、シーズンキャラクターがリセットされる。'],
   ['osteoporosis', 'Osteoporosis', 2, '骨折確率+50%、落下ダメージ+50%。'],
   ['incompetent', 'Incompetent', 8, 'スキル成長速度-100%。'],
-  ['personality-vacuum', 'Personality Vacuum', 6, 'Charismaが成長せず、全トレーダーの商品・サービス価格+50%。'],
+  ['personality-vacuum', 'Personality Vacuum', 6, 'Charismaが成長せず、全トレーダーの商品・サービス価格+50%。物々交換の必要数は増えない。'],
   ['broken-secure-container', 'Broken Secure Container', 6, '安全コンテナの収納対象を現金、鍵、ドッグタグ、刺激剤、特殊装備、一部のコンテナ、バトルパス用文書に限定。'],
   ['unlucky', 'Unlucky', 1, '不運によって、ときに深刻な結果が起きる。'],
   ['schizo', 'Schizo', 2, '発生していない音がときどき聞こえる。'],
@@ -80,12 +80,14 @@ function personalModifiers(entries, kind) {
 export const UNTAR_CONTROL_SEASON = Object.freeze({
   seasonId: UNTAR_CONTROL_SEASON_ID,
   displayName: 'UNTAR Control — Season 2',
-  verifiedAt: '2026-11-20',
-  status: 'pre-release',
-  confidence: 'official-preview',
-  officialRulesSource: 'https://t.me/escapefromtarkovEN/7003',
-  observedSources: Object.freeze(['https://www.scavlog.com/threads/2026-11-19-untar-control-season2-modifiers']),
-  sourceNote: '2026年11月19日の公式発表に基づく未確定情報です。効果やポイントはシーズン開始前に変更される可能性があります。ポイント収支はシーズン1と同じルールで試算します。',
+  verifiedAt: '2026-12-27',
+  patch: '1.4.0.0',
+  status: 'active',
+  confidence: 'official-globals-preview-personal',
+  provisionalPersonal: true,
+  officialRulesSource: 'https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402',
+  observedSources: Object.freeze(['https://t.me/escapefromtarkovEN/7003', 'https://www.scavlog.com/threads/2026-11-19-untar-control-season2-modifiers']),
+  sourceNote: 'UNTAR Control 開催中。新規の個人効果はプラス12種・マイナス11種で、前季からの多くの効果も再調整されました。シーズン2の全体6種は1.4.0.0準拠です。個人効果とポイントは事前発表を基にした試算のため、キャラクター作成時にゲーム内で確認してください。',
   globals: Object.freeze(globals.map(([id, name, description]) => Object.freeze({ id, name, description, kind: 'global' }))),
   positive: personalModifiers(positive, 'positive'),
   negative: personalModifiers(negative, 'negative'),

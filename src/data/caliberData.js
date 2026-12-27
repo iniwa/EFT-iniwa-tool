@@ -90,10 +90,10 @@ export const CALIBER_GROUPS = [
 
 /** 口径ID → 表示名 + 使用武器例 のマッピング */
 export const CALIBER_MAP = {
-  Caliber556x45NATO: { name: '5.56x45mm NATO', examples: 'M4A1, HK416, MDR' },
+  Caliber556x45NATO: { name: '5.56x45mm NATO', examples: 'M4A1, HK416, MDR, FAMAS G2' },
   Caliber762x39: { name: '7.62x39mm', examples: 'AKM, Mk47, SKS' },
   Caliber545x39: { name: '5.45x39mm', examples: 'AK-74, RPK-16' },
-  Caliber762x51: { name: '7.62x51mm NATO', examples: 'M80, SR-25, SCAR-H' },
+  Caliber762x51: { name: '7.62x51mm NATO', examples: 'G3 SEF, HK 417A2, SR-25, SCAR-H' },
   Caliber762x35: { name: '.300 Blackout', examples: 'MCX, M4 (mod)' },
   Caliber366TKM: { name: '.366 TKM', examples: 'VPO-209, VPO-215' },
   Caliber127x55: { name: '12.7x55mm', examples: 'ASh-12, RSh-12' },

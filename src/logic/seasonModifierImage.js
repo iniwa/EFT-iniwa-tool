@@ -14,7 +14,7 @@ const colors = {
   muted: '#c4c9bf', gain: '#b1d8ab', cost: '#f1bbaa', gold: '#e2cc9b', note: '#2a271d',
 }
 
-export const PROVISIONAL_IMAGE_NOTE = '未確定情報｜効果・ポイントはシーズン開始前に変更される可能性があります'
+export const PROVISIONAL_IMAGE_NOTE = '試算｜個人効果・ポイントは事前発表ベース。ゲーム内で要確認'
 
 export function formatModifierPoints(points) {
   return `${points > 0 ? '+' : points < 0 ? '−' : ''}${Math.abs(points)} pt`
@@ -58,7 +58,7 @@ export function renderSeasonModifierPng(season, evaluation) {
   const notices = []
   if (!evaluation.isPointValid) notices.push('ポイント不足')
   if (evaluation.unknownIds.length) notices.push(`効果を確認できない項目 ${evaluation.unknownIds.length}件`)
-  if (season.status === 'pre-release') notices.push(PROVISIONAL_IMAGE_NOTE)
+  if (season.provisionalPersonal) notices.push(PROVISIONAL_IMAGE_NOTE)
 
   const modifiersBottom = modifierTop + Math.max(...groups.map((group) => group.height))
   const height = modifiersBottom + padding + notices.length * 48

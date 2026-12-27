@@ -3,6 +3,7 @@
 </script>
 
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> 5.7×28mm弾を再調整し、SS201 FMJを追加。レイド中はリグ・ポケットの弾をショートカットに登録し、長押し＋ホイールで装填先を選択。短押しでは対応マガジンに順次装填します。</p>
     <div class="memo-static-header">
         AR / DMR / LMG (Assault Rifles, Marksman &amp; Machine Guns)
     </div>
@@ -28,7 +29,7 @@
             </tr>
 
             <tr class="memo-caliber-row">
-                <td rowspan="9" class="weapon-col-caliber border-end border-secondary">
+                <td rowspan="11" class="weapon-col-caliber border-end border-secondary">
                     7.62x51mm<br><span class="small text-muted">NATO</span>
                 </td>
                 <td class="fw-bold ps-3 text-secondary">RSASS</td>
@@ -37,6 +38,18 @@
                 <td class="text-muted-dark">
                     SR-25のほぼ上位互換。性能は最強クラスだが、本体価格が非常に高い。
                 </td>
+            </tr>
+            <tr>
+                <td class="fw-bold ps-3">HK G3 SEF</td>
+                <td class="weapon-col-mode"><span class="mode-full">Full</span>/Semi</td>
+                <td class="weapon-col-rpm">600</td>
+                <td class="text-muted-dark">拡張マガジンやSPUHRキットに対応。UNTAR Controlパスに取引解放あり。</td>
+            </tr>
+            <tr>
+                <td class="fw-bold ps-3">HK 417A2</td>
+                <td class="weapon-col-mode"><span class="mode-full">Full</span>/Semi</td>
+                <td class="weapon-col-rpm">600</td>
+                <td class="text-muted-dark">黒色モデル。新規専用パーツはHK G28にも装着可能。</td>
             </tr>
             <tr>
                 <td class="text-blue fw-bold ps-3">SR-25</td>
@@ -140,7 +153,7 @@
             </tr>
 
             <tr class="memo-caliber-row">
-                <td rowspan="5" class="weapon-col-caliber border-end border-secondary">
+                <td rowspan="6" class="weapon-col-caliber border-end border-secondary">
                     5.56x45mm<br><span class="small text-muted">NATO</span>
                 </td>
                 <td class="fw-bold ps-3">M4A1 / HK416</td>
@@ -149,6 +162,12 @@
                 <td class="text-muted-dark">
                     高レートによるDPSが魅力だが、反動制御には高級パーツによるフルカスタムが必須。
                 </td>
+            </tr>
+            <tr>
+                <td class="fw-bold ps-3">GIAT FAMAS G2</td>
+                <td class="weapon-col-mode"><span class="mode-full">Full</span>/<wbr>Burst/<wbr>Semi</td>
+                <td class="weapon-col-rpm">1050</td>
+                <td class="text-muted-dark">AR-15系マガジン対応。UNTAR Controlパスに取引解放あり。</td>
             </tr>
             <tr>
                 <td class="text-blue fw-bold ps-3">AUG A3</td>
@@ -306,7 +325,7 @@
                 <td class="text-blue fw-bold ps-3">P90</td>
                 <td class="weapon-col-mode"><span class="mode-full">Full</span>/Semi</td>
                 <td class="weapon-col-rpm">900</td>
-                <td class="text-muted-dark">50連マガジンと900 RPM。近距離の継続射撃向き (目安)。</td>
+                <td class="text-muted-dark">標準型は50連・900 RPM。Scourgeは910 RPM。近距離の継続射撃向き (目安)。</td>
             </tr>
 
             <tr class="memo-caliber-row">
