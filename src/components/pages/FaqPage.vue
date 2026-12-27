@@ -56,7 +56,7 @@ import { RouterLink } from 'vue-router'
                         通常の PvE / PvP では Fence のクエスト「Collector」を完了するともらえる
                         <strong>Kappa Secure Container（最大サイズの安全ポーチ）</strong>のことです。
                         多くの上級者プレイヤーが目指すゴールで、本ツールでも Collector 用納品アイテムを別カテゴリで集計しています。
-                        Patch 1.1 Season 1 の Seasonal PvP では Kappa Path を取得できず、Collector 完了は Dawn of a New Era 実績として扱われます。通常モードの条件をそのまま当てはめず、ゲーム内の最新表示も確認してください。
+                        Seasonal PvPのKappa PathとCollectorの扱いはシーズン2で未確認です。ゲーム内の条件を確認してください。
                     </p>
                 </details>
 
@@ -121,7 +121,7 @@ import { RouterLink } from 'vue-router'
                     <p>
                         対応しています。ヘッダーでモードを切り替えると、それぞれに応じた tarkov.dev データと進捗コンテキストへ切り替わります。
                         進捗は <strong>3モードで別々に保存</strong> されます。Seasonal PvPはゲーム内でも独立したプロフィールで、
-                        シーズン更新時にリセットされるため、本ツール側のSeasonal PvP進捗も新シーズン開始時にリセットしてください。
+                        ゲーム内のシーズン更新でリセットされます。ツールの進捗は自動で消えません。前季の記録を残す場合はSeasonal PvPでExportしてから整理してください。
                     </p>
                 </details>
 
@@ -129,7 +129,7 @@ import { RouterLink } from 'vue-router'
                     <summary>Q. Personal Modifierのビルドを保存・共有できますか？</summary>
                     <p>
                         🧬 Modifierタブでシーズンを切り替え、構成とポイントを確認できます。KORD BREACH — Season 1では実績の目安も確認できます。プリセットと下書きはシーズン別に保存され、共有リンクにはシーズンIDと選択したModifier IDが含まれます。
-                        シーズン2の効果・ポイントは公式の事前発表値で、開始前に変更される可能性があります。
+                        シーズン2の全体6種は1.4.0.0準拠です。個人効果とポイントは事前発表を基にした試算のため、キャラクター作成時にゲーム内で確認してください。
                     </p>
                 </details>
 

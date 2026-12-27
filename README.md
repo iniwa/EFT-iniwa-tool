@@ -51,7 +51,7 @@ Escape from Tarkov 用のブラウザベース進捗管理ツール。
 | ホスティング | [Cloudflare Pages](https://pages.cloudflare.com/) |
 
 データはすべて利用者のブラウザ内（`localStorage` / IndexedDB）に保存されます。サーバ側にユーザーデータは保存しません。
-Personal Modifierのプリセットは進捗とは別の `eft_season_modifier_builds_v1` に保存されます。シーズン1の一覧はコミュニティ観測値、シーズン2は公式の事前発表に基づく未確定情報です。効果やポイントはシーズン開始前に変更される可能性があります。ゲーム内表示を優先してください。
+Personal Modifierのプリセットは進捗とは別の `eft_season_modifier_builds_v1` に保存されます。シーズン1の一覧はコミュニティ観測値、シーズン2が初期表示です。シーズン2の全体6種は1.4.0.0準拠です。個人効果とポイントは事前発表を基にした試算のため、キャラクター作成時にゲーム内で確認してください。
 
 ---
 
