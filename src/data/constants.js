@@ -56,9 +56,9 @@ export const RATE_VALUES = {
   '-': -1,
 };
 
-/** 為替レート (概算) */
-export const USD_RATE = 162;
-export const EUR_RATE = 175;
+/** 為替レート (概算・2026-12-27 tarkov.dev 3モードのRUB購入価格) */
+export const USD_RATE = 176;
+export const EUR_RATE = 184;
 
 /** アプリバージョン */
 export const APP_VERSION = '3.5.0';

@@ -3,6 +3,7 @@
 </script>
 
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> 旧FAST MT（Tac-Kek含む）はFAST XP High Cut、旧UNTARヘルメットはUSGI PASGT (UNTAR) に変更。新しいFAST MT Super High Cut、Sentry、FELIN、FCPC V5、IWEAPONS UNTARも登場。Seasonal PvPの保険はPeacekeeperの個人効果がある場合のみ利用できます。</p>
     <table class="memo-table">
         <thead>
             <tr>

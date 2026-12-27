@@ -49,7 +49,7 @@ const sections = [
 
         <div class="card-body bg-black p-0">
             <div class="px-3 py-2 text-secondary small border-bottom border-secondary" style="font-size: 0.85rem;">
-                ※ 2026-11-24に公式パッチ1.3.0.0とtarkov.devの通常PvP・PvE・Seasonal PvPデータを照合。ゲーム内実測が必要な値や記載のない条件は要確認です。武器の特徴・おすすめは運用の目安で、実際の価格・性能・解放条件はゲーム内表示を優先してください。
+                ※ 2026-12-27に<a href="https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402" target="_blank" rel="noopener noreferrer">公式パッチ1.4.0.0</a>とtarkov.devの通常PvP・PvE・Seasonal PvPを照合。各欄の旧日付は当時の参考資料の確認日です。ゲーム内実測が必要な値や記載のない条件は要確認です。武器の特徴・おすすめは運用の目安で、実際の価格・性能・解放条件はゲーム内表示を優先してください。
             </div>
 
             <div class="accordion accordion-flush">

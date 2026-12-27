@@ -3,6 +3,7 @@
 </script>
 
 <template>
+    <p class="p-2 small mb-0"><strong>1.4</strong> Seasonal PvPでは医療品が品薄です。Peacekeeperの在庫も確認してください。スキル経験値は+25%で、個人効果と重複します。スキル上げの疲労も再調整されました。</p>
     <table class="memo-table">
         <thead>
             <tr>
