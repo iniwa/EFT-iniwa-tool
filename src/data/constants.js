@@ -62,7 +62,7 @@ export const USD_RATE = 176;
 export const EUR_RATE = 184;
 
 /** アプリバージョン */
-export const APP_VERSION = '3.5.0';
+export const APP_VERSION = '3.6.0';
 
 /** API エンドポイント (GraphQL: レガシー/メンテナンスモード。JSON API失敗時の最終フォールバックにのみ使用) */
 export const API_URL = 'https://api.tarkov.dev/graphql';

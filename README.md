@@ -43,7 +43,8 @@ Escape from Tarkov 用のブラウザベース進捗管理ツール。
 | ビルド | Vite 8 |
 | UI | Bootstrap 5 + カスタム CSS（ダークテーマ） |
 | 図 | Mermaid 11 |
-| バージョン | 3.5.0 |
+| アプリ版 | 3.6.0 |
+| 照合したゲーム版 | [EFT 1.4.0.0](https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402) |
 | 状態管理 | composable シングルトン (`ref` / `computed`) |
 | データソース | [tarkov.dev JSON API](https://json.tarkov.dev/)（レガシー GraphQL API はフォールバック） |
 | 永続化 | localStorage（ユーザーデータ） / IndexedDB（API キャッシュ） |
