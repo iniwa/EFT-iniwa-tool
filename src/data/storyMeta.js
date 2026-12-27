@@ -1,16 +1,16 @@
 // ストーリー章ごとの根拠・分岐・未確認事項（本ツール用の要約。公式/Wikiの本文は転載しない）。
 // 手順本体は storyChaptersMain.js / storyChaptersSide.js。ここは「何を根拠にどこまで確かか」を持つ。
-// 確認日: 2026-11-24。進行ID(章id・step id)は旧版から変更しないため、旧保存はそのまま対応する。
+// 確認日: 2026-12-27。進行ID(章id・step id)は旧版から変更しないため、旧保存はそのまま対応する。
 
-export const STORY_CHECKED_AT = '2026-11-24'
+export const STORY_CHECKED_AT = '2026-12-27'
 export const STORY_GAME_VERSION = {
-  official: 'Patch 1.3.0.0 (2026-10-29, Steam告知で確認 / 章の内容変更の記載なし)',
+  official: 'Patch 1.4.0.0（Tourの関連タスクとSeasonalのBoreas開始条件を確認）',
   wiki: 'Wikiの表示は Ver 1.2.0.0.47888 (2026-10-07) のまま。ページ更新は 2026-11-21〜23',
 }
 
 const WIKI = (label, path) => ({ label, url: 'https://wikiwiki.jp/eft/' + encodeURI('ストーリータスク/' + path) })
 export const STORY_SOURCE_INDEX = { label: 'ストーリータスク（日本語Wiki 一覧）', url: 'https://wikiwiki.jp/eft/' + encodeURI('ストーリータスク') }
-export const STORY_OFFICIAL_SOURCE = { label: 'Steam公式告知（Patch 1.2.0.0 / 1.3.0.0）', url: 'https://steamcommunity.com/app/3932890/announcements/' }
+export const STORY_OFFICIAL_SOURCE = { label: 'Steam公式告知（Patch 1.4.0.0）', url: 'https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402' }
 
 // confidence: 'solid' 複数手順を確認済 / 'partial' 一部の分岐・条件が資料間で不一致 / 'reference' 進行を確定できない参考情報
 export const STORY_META = {
@@ -137,7 +137,7 @@ export const STORY_META = {
   boreas: {
     order: 10, confidence: 'partial', changed: true,
     summary: '砕氷船Boreasの調査を、開始からMechanicの解析報告まで記録します。ゲーム内で確認した節目を手動でチェックしてください。',
-    unlock: { text: 'Paradigm Shippingのポスターを入手する。無線からの開始例もあります。', confirmed: true },
+    unlock: { text: 'Seasonal PvPではポスターから開始できません。残る2通りはキャラクターの進行状況に依存します。通常PvP・PvEではParadigm Shippingのポスターや無線からの開始例があります。', confirmed: true },
     sources: [
       WIKI('Boreas', 'Boreas'),
       { label: 'Tarkov.help（終盤の納品）', url: 'https://tarkov.help/en/quest/boreas' },
@@ -147,7 +147,7 @@ export const STORY_META = {
       { title: '輸送手配', text: 'PraporとBTR Driverの手順は過去の選択に応じて変わります。ゲーム内で両者の指示を確認してください。' },
       { title: '直行解放', text: 'Stick to Itによるマップ選択からの直行解放は、章完了と別に記録します。' },
     ],
-    unconfirmed: ['輸送分岐の一部の撃破数は資料間で不一致。ゲーム内表示を優先してください。'],
+    unconfirmed: ['Seasonalの開始に必要な進行条件の詳細は要確認。', '輸送分岐の一部の撃破数は資料間で不一致。ゲーム内表示を優先してください。'],
   },
 }
 

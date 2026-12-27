@@ -1,7 +1,7 @@
 export const KEY_REVIEW_META = {
-  checkedAt: '2026-11-24',
-  gameVersion: '1.3.0.0',
-  gameVersionNote: '公式告知の最新パッチは 1.3.0.0 (2026-10-29)。戦利品の評価は公開資料からの暫定判定です。',
+  checkedAt: '2026-12-27',
+  gameVersion: '1.4.0.0',
+  gameVersionNote: '3モードの鍵IDを照合。戦利品は暫定評価で、過去の開錠記録は記載モード・シーズンの実測値です。',
   sources: [
     {
       id: 'api',
@@ -12,7 +12,7 @@ export const KEY_REVIEW_META = {
     {
       id: 'official',
       label: '公式告知',
-      detail: 'Patch 1.2.0.0: ZB-1013 key と Guard Post Key の追加、ULTRA 売店のレジ鍵の廃止',
+      detail: 'Patch 1.4.0.0: Seasonalのドア封鎖とUNTAR管理区域。Patch 1.2.0.0: ZB-1013 key と Guard Post Key の追加、ULTRA 売店のレジ鍵の廃止',
       url: 'https://steamcommunity.com/app/3932890/announcements/',
     },
     {

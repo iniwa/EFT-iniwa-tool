@@ -17,6 +17,7 @@ const mapKeywords = {
   'Shoreline': ['shoreline', 'ショアライン'],
   'Streets of Tarkov': ['streets of tarkov', 'streets', 'ストリート'],
   'Woods': ['woods', 'ウッズ'],
+  'End of the Line': ['end of the line', 'エンド・オブ・ザ・ライン'],
   'Icebreaker': ['icebreaker', 'アイスブレーカー'],
   'Ground Zero Tutorial': ['ground zero tutorial', 'ground zero チュートリアル'],
   'Ground Zero': ['ground zero', 'グラウンドゼロ'],

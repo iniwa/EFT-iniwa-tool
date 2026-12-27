@@ -35,6 +35,7 @@ export const MAP_ORDER = [
   'Streets of Tarkov',
   'Ground Zero',
   'Icebreaker',
+  'End of the Line',
   'Ground Zero Tutorial',
   'The Lab (Dark)',
   'Terminal',

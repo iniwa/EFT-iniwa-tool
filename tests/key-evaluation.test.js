@@ -130,10 +130,10 @@ test('personal rating overrides the standard tier only when set', () => {
   assert.equal(summary.provisional + summary.unverified, 0)
 })
 
-test('the 259-ID ledger includes evidence for every outcome', () => {
+test('the 262-ID ledger includes evidence for every outcome', () => {
   const reviews = Object.entries(KEY_REVIEW)
-  assert.equal(reviews.length, 259)
-  assert.equal(new Set(reviews.map(([, review]) => review.name)).size, 259)
+  assert.equal(reviews.length, 262)
+  assert.equal(new Set(reviews.map(([, review]) => review.name)).size, 262)
   for (const [id, review] of reviews) {
     assert.match(id, /^[a-f0-9]{24}$/)
     assert.match(keyReviewSource(review), /^https:\/\//)
@@ -151,7 +151,7 @@ test('the 259-ID ledger includes evidence for every outcome', () => {
   }
   const catalog = buildKeyCatalog({ items: reviews.map(([id, r]) => key(id, r.name, r.name)) }, [])
   const { provisional, usage, unverified } = summarizeCatalog(catalog)
-  assert.deepEqual([provisional, usage, unverified], [221, 27, 11])
+  assert.deepEqual([provisional, usage, unverified], [221, 28, 13])
 })
 
 test('standard key tiers reflect the map-specific adjustments', () => {
