@@ -205,7 +205,28 @@ export function useImportExport() {
 
     // saveLS swallows quota failures. Abort before switching modes if the backup fails.
     localStorage.setItem(`eft_${data.gameMode}_pre_import`, JSON.stringify(before));
-    // Switch first so existing mode-swap persistence cannot write this backup into the wrong mode.
+    // Persist before changing reactive state. Keep pre_import outside the rollback.
+    const written = [];
+    for (const key of keys) {
+      const storageKey = `eft_${data.gameMode}_${fields[key][0]}`;
+      try {
+        const previous = localStorage.getItem(storageKey);
+        localStorage.setItem(storageKey, JSON.stringify(data[key]));
+        written.push({ storageKey, previous });
+      } catch {
+        const failed = [];
+        for (const entry of written.reverse()) {
+          try {
+            if (entry.previous === null) localStorage.removeItem(entry.storageKey);
+            else localStorage.setItem(entry.storageKey, entry.previous);
+          } catch {
+            failed.push(entry.storageKey);
+          }
+        }
+        const detail = failed.length ? ` 復元失敗：${failed.join('、')}。退避データを保持しています。` : '';
+        throw new Error(`${key} を保存できませんでした。${detail}`);
+      }
+    }
     if (gameMode.value !== data.gameMode) {
       gameMode.value = data.gameMode;
       // Mode-scoped watchers must persist/swap the prior mode before this

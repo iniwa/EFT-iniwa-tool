@@ -73,15 +73,19 @@ function safeStorageKey(value) {
   if (loadLS('eft_mode_data_migrated', false)) return;
   const mode = gameMode.value;
   const bases = ['tasks', 'hideout', 'collected', 'keys', 'key_user_data', 'prioritized', 'wishlist', 'story_progress', 'task_statuses', 'trader_progress', 'trader_requirements_enabled'];
-  bases.forEach((base) => {
-    const oldKey = `eft_${base}`;
-    const newKey = `eft_${mode}_${base}`;
-    const raw = localStorage.getItem(oldKey);
-    if (raw !== null && localStorage.getItem(newKey) === null) {
-      localStorage.setItem(newKey, raw);
-    }
-  });
-  saveLS('eft_mode_data_migrated', true);
+  try {
+    bases.forEach((base) => {
+      const oldKey = `eft_${base}`;
+      const newKey = `eft_${mode}_${base}`;
+      const raw = localStorage.getItem(oldKey);
+      if (raw !== null && localStorage.getItem(newKey) === null) {
+        localStorage.setItem(newKey, raw);
+      }
+    });
+    saveLS('eft_mode_data_migrated', true);
+  } catch (error) {
+    console.warn('Legacy storage migration failed', error);
+  }
 })();
 
 // ---------------------------------------------------------------------------

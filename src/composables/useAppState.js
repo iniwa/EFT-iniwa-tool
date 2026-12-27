@@ -72,9 +72,13 @@ const apiLang = ref(normalizedApiLang);
 
 // マイグレーション: eft_level → モード別キー（初回のみ）
 ;(function migrateLevelKey() {
-  const raw = localStorage.getItem('eft_level');
-  if (raw !== null && localStorage.getItem(`eft_${gameMode.value}_level`) === null) {
-    localStorage.setItem(`eft_${gameMode.value}_level`, raw);
+  try {
+    const raw = localStorage.getItem('eft_level');
+    if (raw !== null && localStorage.getItem(`eft_${gameMode.value}_level`) === null) {
+      localStorage.setItem(`eft_${gameMode.value}_level`, raw);
+    }
+  } catch (error) {
+    console.warn('Legacy storage migration failed', error);
   }
 })();
 
