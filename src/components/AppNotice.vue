@@ -80,13 +80,22 @@ defineExpose({ show })
       <div class="vstack gap-2">
         <details class="border border-secondary rounded" name="update-history" open>
           <summary class="notice-release-title fw-bold" tabindex="0">v3.6.0 — EFT 1.4.0.0 とシーズン2</summary>
-          <div class="p-3 pt-0">
-            <ul class="text-light">
-              <li><strong>Modifier</strong>　UNTAR Control の全体効果6種を更新しました。個人効果とポイントは事前発表に基づく試算です。確定値はゲーム内で確認してください。</li>
-              <li><strong>メモ全7カテゴリ</strong>　新武器や弾薬、医療品、保険、Peacekeeper のユーロ取引、交換素材を見直しました。</li>
-              <li><strong>進行と鍵</strong>　End of the Line をマップ分類に追加し、The Guiding Hand の開始条件を追記しました。鍵は3件追加しました。Seasonal PvP ではポスターから Boreas を開始できません。</li>
-            </ul>
-            <a href="https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402" target="_blank" rel="noopener">EFT 1.4.0.0 公式告知</a>
+          <div class="vstack gap-3 p-3 pt-0">
+            <div class="p-3 p-sm-4 rounded border border-info border-2 bg-info bg-opacity-10">
+              <h3 class="h5 text-info fw-bold mb-3"><span aria-hidden="true">⚙️ </span>Modifier</h3>
+              <p class="text-light mb-0">UNTAR Control の全体効果6種を更新しました。個人効果とポイントは事前発表に基づく試算です。確定値はゲーム内で確認してください。</p>
+            </div>
+
+            <div class="p-3 p-sm-4 rounded border border-info border-2 bg-info bg-opacity-10">
+              <h3 class="h5 text-info fw-bold mb-3"><span aria-hidden="true">📝 </span>メモ全7カテゴリ</h3>
+              <p class="text-light mb-0">新武器や弾薬、医療品、保険、Peacekeeper のユーロ取引、交換素材を見直しました。</p>
+            </div>
+
+            <div class="p-3 p-sm-4 rounded border border-info border-2 bg-info bg-opacity-10">
+              <h3 class="h5 text-info fw-bold mb-3"><span aria-hidden="true">🔑 </span>進行と鍵</h3>
+              <p class="text-light mb-0">End of the Line をマップ分類に追加し、The Guiding Hand の開始条件を追記しました。鍵は3件追加しました。Seasonal PvP ではポスターから Boreas を開始できません。</p>
+            </div>
+            <a class="link-info" href="https://steamcommunity.com/app/3932890/announcements/detail/759583093144161402" target="_blank" rel="noopener">EFT 1.4.0.0 公式告知</a>
           </div>
         </details>
         <details class="border border-secondary rounded" name="update-history">
